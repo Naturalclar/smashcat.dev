@@ -1,23 +1,29 @@
+/*
+ * 配色は medley-generator (まきゃりく) の OGP に寄せた紫系。
+ * --bg を変えたら index.html の theme-color (ライト/ダーク) と
+ * ogp/template.html も合わせること。
+ */
 :root {
-  --bg: #fbf7f4;
+  --bg: #f5f0ff;
   --surface: #ffffff;
-  --fg: #1f1a17;
-  --muted: #6d635c;
-  --border: #e8ded6;
-  --accent: #d2542f;
-  --accent-soft: #fceee8;
+  --fg: #2a2140;
+  --muted: #5b4d7a;
+  --border: #dccff7;
+  --accent: #7c3aed;
+  /* アバターの地色と同じピンク。画像の読み込み前や余白がアバターと地続きに見える。 */
+  --accent-soft: #ffd1fe;
   --radius: 14px;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
-    --bg: #14110f;
-    --surface: #1c1815;
-    --fg: #f0e9e4;
-    --muted: #a89c93;
-    --border: #2e2823;
-    --accent: #f0805a;
-    --accent-soft: #2a1c16;
+    --bg: #15111f;
+    --surface: #1e1830;
+    --fg: #efe9fb;
+    --muted: #a99cc4;
+    --border: #2f2747;
+    --accent: #a78bfa;
+    --accent-soft: #2a1f47;
   }
 }
 
@@ -191,14 +197,51 @@ section p:last-child {
 
 /* ---------- tools ---------- */
 
+.tools {
+  grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+  gap: 1rem;
+}
+
 .tool {
-  display: block;
-  padding: 1.1rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
+  overflow: hidden;
   text-decoration: none;
   color: inherit;
+}
+
+/*
+ * 各ツールの OGP 画像。どれも 1200x630 で作ってあるので比率を固定し、
+ * 読み込み前後でカードの高さが変わらないようにする。
+ */
+.tool .thumb {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1200 / 630;
+  object-fit: cover;
+  background: var(--accent-soft);
+  border-bottom: 1px solid var(--border);
+}
+
+/* OGP 画像が無いツール用。画像ありのカードと高さを揃えるために同じ比率の面を出す。 */
+.tool .thumb--empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--accent);
+  text-align: center;
+}
+
+.tool .body {
+  padding: 0.9rem 1.1rem 1.1rem;
 }
 
 .tool .name {
@@ -209,5 +252,6 @@ section p:last-child {
 .tool .desc {
   margin: 0.2rem 0 0;
   font-size: 0.9rem;
+  line-height: 1.6;
   color: var(--muted);
 }

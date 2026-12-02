@@ -24,6 +24,17 @@ export type Tool = {
   name: string
   description: string
   href: string
+  /**
+   * 任意。カード上部に出す画像のパス。各ツールが自分で配っている OGP 画像
+   * (1200x630) をそのまま指す。
+   *
+   * ツールは Worker のプロキシ越しに同じドメインで配信されているので、
+   * ルート相対パスで書ける。そのぶん `pnpm dev` (Vite 単体) では 404 になる。
+   * 表示を確かめるときは `pnpm worker:dev` を使うこと。
+   *
+   * 省略すると、画像の代わりにツール名を置いた面が出る。
+   */
+  image?: string
 }
 
 export const name = 'Smashcat/すまきゃ'
@@ -62,10 +73,12 @@ export const fanArt: FanArt[] = []
 
 export const tools: Tool[] = [
   {
-    name: 'メドレーセトリ生成',
+    // ツール側の名義 (title / OGP) に合わせる。何をするツールかは description で伝える。
+    name: 'まきゃりく',
     description:
       '配信で演奏するメドレーの曲目を自動で組み、YouTube で連続再生できるツール。',
     href: '/medley-generator/',
+    image: '/medley-generator/ogp.png',
   },
   {
     name: 'Avvy Deco',
@@ -73,5 +86,11 @@ export const tools: Tool[] = [
     // medley と違い末尾スラッシュを付けない。上流の Next が `/avvy-deco/` を
     // `/avvy-deco` へ 308 で正規化するので、付けると一手余計に挟まる。
     href: '/avvy-deco',
+  },
+  {
+    name: 'Prism River',
+    description: 'ブラウザだけで完結するマルチトラック音声エディタ。',
+    href: '/prism-river/',
+    image: '/prism-river/ogp.png',
   },
 ]
