@@ -3,16 +3,25 @@
   <head>
     <meta charset="UTF-8" />
     <title>OGP</title>
+    <!--
+      文字は Zen Maru Gothic を同梱して描く (devDependencies の @fontsource)。
+      ホストのフォントに頼ると、撮る環境ごとに字形と折り返しが変わってしまう。
+      medley-generator (まきゃりく) の OGP と同じ書体。
+    -->
+    <link rel="stylesheet" href="../node_modules/@fontsource/zen-maru-gothic/japanese-700.css" />
+    <link rel="stylesheet" href="../node_modules/@fontsource/zen-maru-gothic/japanese-900.css" />
+    <link rel="stylesheet" href="../node_modules/@fontsource/zen-maru-gothic/latin-700.css" />
+    <link rel="stylesheet" href="../node_modules/@fontsource/zen-maru-gothic/latin-900.css" />
     <style>
-      /* src/index.css のライトテーマと同じ値。サイト側を変えたらここも合わせる。 */
+      /* src/index.css のライトテーマと同じ系統の値。サイト側を変えたらここも合わせる。 */
       :root {
-        --bg: #fbf7f4;
-        --surface: #ffffff;
-        --fg: #1f1a17;
-        --muted: #6d635c;
-        --border: #e8ded6;
-        --accent: #d2542f;
-        --accent-soft: #fceee8;
+        --bg: #efe7ff;
+        --bg-glow: #d9c8ff;
+        --fg: #2a2140;
+        --muted: #5b4d7a;
+        --accent: #7c3aed;
+        /* ogp/art.png の地色。パネルをこの色で塗って、絵の背景を引き伸ばして見せる。 */
+        --art-bg: #ffd1fe;
       }
 
       * {
@@ -27,88 +36,125 @@
         width: 1200px;
         height: 630px;
         margin: 0;
-        display: flex;
-        align-items: stretch;
-        background: var(--bg);
+        position: relative;
+        overflow: hidden;
+        background:
+          radial-gradient(90% 80% at 0% 100%, var(--bg-glow) 0%, transparent 60%),
+          var(--bg);
         color: var(--fg);
-        font-family:
-          'Hiragino Sans', 'Noto Sans JP', 'IPAGothic', system-ui, sans-serif;
+        font-family: 'Zen Maru Gothic', sans-serif;
       }
 
       /* ---------- 左: テキスト ---------- */
 
       .text {
-        flex: 1 1 0;
-        min-width: 0;
-        padding: 72px 56px 72px 80px;
+        position: absolute;
+        left: 80px;
+        top: 0;
+        bottom: 0;
+        width: 540px;
         display: flex;
         flex-direction: column;
         justify-content: center;
-        gap: 24px;
+        gap: 22px;
       }
 
       .name {
         margin: 0;
-        font-size: 56px;
-        line-height: 1.2;
-        font-weight: 700;
-        letter-spacing: -0.01em;
-        /* 名義が長いときに右の絵へ食い込ませない。単語の途中では折らない。 */
-        overflow-wrap: break-word;
+        font-size: 92px;
+        line-height: 1.12;
+        font-weight: 900;
+        letter-spacing: 0.01em;
+      }
+
+      /* 名義の「/」より後ろ。generate.mjs が行を分けて入れる。 */
+      .name b {
+        display: block;
+        color: var(--accent);
+        font-weight: 900;
       }
 
       .tagline {
-        margin: 0;
-        font-size: 27px;
-        line-height: 1.55;
+        margin: 6px 0 0;
+        font-size: 30px;
+        font-weight: 700;
+        line-height: 1.5;
         color: var(--muted);
       }
 
+      .tagline span {
+        display: block;
+      }
+
       .domain {
-        margin: 8px 0 0;
+        align-self: flex-start;
+        margin: 10px 0 0;
+        padding: 10px 26px;
+        border-radius: 999px;
+        background: var(--accent);
+        color: #fff;
         font-size: 26px;
-        font-weight: 600;
-        color: var(--accent);
-        letter-spacing: 0.02em;
+        font-weight: 700;
+        letter-spacing: 0.03em;
       }
 
       /* ---------- 右: 一枚絵 ---------- */
 
-      .art {
-        flex: 0 0 440px;
-        margin: 48px 48px 48px 0;
-        border: 1px solid var(--border);
-        border-radius: 24px;
-        background-color: var(--accent-soft);
-        background-position: center;
-        background-size: cover;
-        background-repeat: no-repeat;
+      .panel {
+        position: absolute;
+        right: 0;
+        top: 0;
+        bottom: 0;
+        width: 560px;
+        border-radius: 72px 0 0 72px;
+        background: var(--art-bg);
+        box-shadow: -12px 0 40px rgb(124 58 237 / 0.14);
         overflow: hidden;
       }
 
-      /* 画像が未配置のときだけ出る枠。generate.mjs が出し分ける。 */
+      /*
+       * 絵は正方形 (元は 400px) を 600px に拡大して下端に揃える。肩が下端で
+       * 切れている絵なので、下に余白を作ると体が浮いて見える。
+       * 上端だけ透明へぼかして、パネルの塗りとの継ぎ目を消している。
+       */
+      .art {
+        position: absolute;
+        left: -20px;
+        bottom: 0;
+        width: 600px;
+        height: 600px;
+        background-position: center bottom;
+        background-size: cover;
+        background-repeat: no-repeat;
+        -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 30px);
+        mask-image: linear-gradient(to bottom, transparent 0, #000 30px);
+      }
+
+      /* 画像が未配置のときだけ出る表示。generate.mjs が出し分ける。 */
       .art--empty {
         display: flex;
         align-items: center;
         justify-content: center;
-        border-style: dashed;
-        border-width: 2px;
+        padding: 24px;
         color: var(--muted);
         font-size: 22px;
         text-align: center;
-        padding: 24px;
+        -webkit-mask-image: none;
+        mask-image: none;
       }
     </style>
   </head>
   <body>
+    <div class="panel">
+      <div class="art art--empty" id="art">
+        一枚絵が未配置<br />ogp/art.png を置いて再実行
+      </div>
+    </div>
+
     <div class="text">
       <h1 class="name" id="name"></h1>
       <p class="tagline" id="tagline"></p>
       <p class="domain">smashcat.dev</p>
-    </div>
-
-    <div class="art art--empty" id="art">
-      一枚絵が未配置<br />ogp/art.png を置いて再実行
     </div>
   </body>
 </html>

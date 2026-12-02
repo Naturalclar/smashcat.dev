@@ -8,6 +8,9 @@
  *
  * 一枚絵は ogp/art.{png,jpg,jpeg,webp} を置くと右側に入る。無い場合は
  * プレースホルダのまま出力するので、レイアウトの確認には使える。
+ *
+ * 文字は @fontsource/zen-maru-gothic を node_modules から読むので、
+ * 先に `pnpm install` が済んでいること。
  */
 
 import { existsSync, readFileSync } from 'node:fs'
@@ -71,8 +74,25 @@ try {
 
   await page.evaluate(
     ({ name, tagline, artUrl }) => {
-      document.getElementById('name').textContent = name
-      document.getElementById('tagline').textContent = tagline
+      // 名義は「/」で 2 行に分け、後ろ側だけ <b> にして色を変える。
+      // 「/」が無い名義なら 1 行のまま出る。
+      const [head, ...rest] = name.split('/')
+      const nameEl = document.getElementById('name')
+      nameEl.textContent = head
+      if (rest.length > 0) {
+        const b = document.createElement('b')
+        b.textContent = rest.join('/')
+        nameEl.append(b)
+      }
+
+      // タグラインは句点ごとに改行する。成り行きで折ると最後の 1 文字だけが
+      // 次の行に落ちることがある。
+      const taglineEl = document.getElementById('tagline')
+      for (const sentence of tagline.split(/(?<=。)/)) {
+        const span = document.createElement('span')
+        span.textContent = sentence
+        taglineEl.append(span)
+      }
 
       if (artUrl) {
         const el = document.getElementById('art')
