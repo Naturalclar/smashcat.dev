@@ -86,11 +86,25 @@ export const tools: Tool[] = [
     // medley と違い末尾スラッシュを付けない。上流の Next が `/avvy-deco/` を
     // `/avvy-deco` へ 308 で正規化するので、付けると一手余計に挟まる。
     href: '/avvy-deco',
+    image: '/avvy-deco/ogp.jpg',
   },
   {
     name: 'Prism River',
     description: 'ブラウザだけで完結するマルチトラック音声エディタ。',
     href: '/prism-river/',
     image: '/prism-river/ogp.png',
+  },
+  // 以下の 2 つはツール側に OGP 画像がまだ無いので image を付けていない。
+  // 用意できたら image を足すだけでカードが画像つきに切り替わる。
+  {
+    name: 'Setli Collage',
+    description:
+      '配信のスクリーンショットやファンアートから、X ヘッダーや投稿用のコラージュを作れるツール。',
+    href: '/collage/',
+  },
+  {
+    name: 'ことばのアトリエ',
+    description: '縁取りやグラデーションを付けた、文字スタンプの画像を作れるツール。',
+    href: '/moji-atelier/',
   },
 ]
