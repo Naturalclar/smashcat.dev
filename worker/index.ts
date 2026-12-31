@@ -85,6 +85,15 @@ const PROXY_TARGETS: ProxyTarget[] = [
     normalizeTrailingSlash: true,
     dropLocation: true,
   },
+  /* slime-puzzle-game (ぬるり) はビルド無しの静的ファイルを GitHub Pages で配信。
+     アセットは相対パスなので末尾スラッシュを寄せる。オリジンは moji-atelier と
+     同じく、リダイレクトを挟まず 200 を返す naturalclar.dev を直接指す。 */
+  {
+    prefix: '/slime-puzzle-game',
+    origin: 'https://naturalclar.dev',
+    normalizeTrailingSlash: true,
+    dropLocation: true,
+  },
   {
     prefix: '/medley-generator',
     origin: PAGES_ORIGIN,
