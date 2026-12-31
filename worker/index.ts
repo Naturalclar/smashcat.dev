@@ -94,6 +94,13 @@ const PROXY_TARGETS: ProxyTarget[] = [
     normalizeTrailingSlash: true,
     dropLocation: true,
   },
+  /* cat-puzzle-game (ミルの帰り道) も slime-puzzle-game と同じ構成。 */
+  {
+    prefix: '/cat-puzzle-game',
+    origin: 'https://naturalclar.dev',
+    normalizeTrailingSlash: true,
+    dropLocation: true,
+  },
   {
     prefix: '/medley-generator',
     origin: PAGES_ORIGIN,

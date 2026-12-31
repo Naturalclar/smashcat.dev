@@ -100,6 +100,12 @@ export const tools: Tool[] = [
     href: '/slime-puzzle-game/',
     image: '/slime-puzzle-game/ogp.jpg',
   },
+  {
+    name: 'ミルの帰り道',
+    description: 'とんで、もぐって、灯りの下で眠って。ねこが夜の商店街を家まで帰るパズルゲーム。',
+    href: '/cat-puzzle-game/',
+    image: '/cat-puzzle-game/ogp.jpg',
+  },
   // 以下の 2 つはツール側に OGP 画像がまだ無いので image を付けていない。
   // 用意できたら image を足すだけでカードが画像つきに切り替わる。
   {
