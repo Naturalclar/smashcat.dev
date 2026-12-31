@@ -94,6 +94,12 @@ export const tools: Tool[] = [
     href: '/prism-river/',
     image: '/prism-river/ogp.png',
   },
+  {
+    name: 'ぬるり',
+    description: 'とけて、ちぎれて、泉の底へ。流体でできたスライムが主人公のパズルゲーム。',
+    href: '/slime-puzzle-game/',
+    image: '/slime-puzzle-game/ogp.jpg',
+  },
   // 以下の 2 つはツール側に OGP 画像がまだ無いので image を付けていない。
   // 用意できたら image を足すだけでカードが画像つきに切り替わる。
   {
