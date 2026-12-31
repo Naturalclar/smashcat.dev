@@ -34,6 +34,7 @@ Anything touching `worker/index.ts` or a proxied prefix (`/medley-generator/`, `
 | `/prism-river` | GitHub Pages (`naturalclar.github.io`) | `true` | `true` |
 | `/bass-tabs` | GitHub Pages (`naturalclar.github.io`) | `true` | `true` |
 | `/slime-puzzle-game` | GitHub Pages (`naturalclar.dev`) | `true` | `true` |
+| `/cat-puzzle-game` | GitHub Pages (`naturalclar.dev`) | `true` | `true` |
 | `/avvy-deco` | Vercel / Next (`avvy-deco.vercel.app`) | `false` | `false` |
 
 The proxy is deliberate, not a redirect — the browser URL stays `smashcat.dev` so search results attribute the tool to this domain. The non-obvious constraints:
